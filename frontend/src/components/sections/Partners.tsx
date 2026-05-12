@@ -1,0 +1,111 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n/context';
+
+const countries = [
+  { name: 'The Gambia', nameFr: 'La Gambie', code: 'GM', flag: '🇬🇲', href: '/water/gambia' },
+  { name: 'Guinea-Bissau', nameFr: 'Guinée-Bissau', code: 'GW', flag: '🇬🇼', href: '/water/guinea-bissau' },
+  { name: 'Mauritania', nameFr: 'Mauritanie', code: 'MR', flag: '🇲🇷', href: '/water/mauritania' },
+  { name: 'Senegal', nameFr: 'Sénégal', code: 'SN', flag: '🇸🇳', href: '/water/senegal' },
+];
+
+const organizations = [
+  { name: 'OSS', src: '/partners/oss_2.png', fullNameEn: 'Observatory of the Sahara and the Sahel', fullNameFr: 'Observatoire du Sahara et du Sahel', href: '/partners/oss' },
+  { name: 'OMVS', src: '/partners/omvs_1.png', fullNameEn: 'Organization for the Development of the Senegal River', fullNameFr: 'Organisation pour la Mise en Valeur du fleuve Sénégal', href: '/partners/omvs' },
+  { name: 'OMVG', src: '/partners/omvg_1.png', fullNameEn: 'Organization for the Development of the Gambia River', fullNameFr: 'Organisation pour la Mise en Valeur du fleuve Gambie', href: '/partners/omvg' },
+  { name: 'GEF', src: '/partners/gef_1.png', fullNameEn: 'Global Environment Facility', fullNameFr: 'Fonds pour l\'Environnement Mondial', href: '/partners/gef' },
+  { name: 'UNEP', src: '/partners/unep_1.png', fullNameEn: 'United Nations Environment Programme', fullNameFr: 'Programme des Nations Unies pour l\'Environnement', href: '/partners/unep' },
+];
+
+export default function Partners() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const { t, locale } = useI18n();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setIsVisible(true); observer.disconnect(); } },
+      { threshold: 0.1 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="partners" ref={sectionRef} className="w-full py-20 md:py-28 bg-smas-off-white">
+      <div className="section-padding">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className={`inline-flex items-center gap-2 mb-4 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+            <span className="w-8 h-0.5 bg-smas-deep-blue" />
+            <span className="text-smas-deep-blue text-sm font-semibold uppercase tracking-wider">{t('partners.label')}</span>
+            <span className="w-8 h-0.5 bg-smas-deep-blue" />
+          </div>
+          <h2 className={`font-montserrat font-bold text-2xl sm:text-3xl md:text-4xl text-smas-charcoal leading-tight mb-4 transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+            {t('partners.title')}{' '}<span className="text-smas-deep-blue">{t('partners.titleHighlight')}</span>
+          </h2>
+          <p className={`text-smas-charcoal/70 leading-relaxed transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+            {t('partners.subtitle')}
+          </p>
+        </div>
+
+        {/* Beneficiary Countries with Flags */}
+        <div className="mb-16">
+          <h3 className={`font-montserrat font-semibold text-lg text-smas-charcoal mb-8 text-center transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+            {t('partners.countries')}
+          </h3>
+          <div className={`grid grid-cols-2 md:grid-cols-4 gap-4 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            {countries.map((country) => (
+              <Link key={country.code} href={country.href} className="group">
+                <div className="bg-white rounded-2xl p-6 text-center border border-smas-sand-beige/50 card-hover hover:border-smas-aqua/40 transition-all duration-300 h-full">
+                  <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">
+                    {country.flag}
+                  </div>
+                  <p className="font-montserrat font-semibold text-smas-charcoal text-sm leading-tight">
+                    {locale === 'fr' ? country.nameFr : country.name}
+                  </p>
+                  <div className="mt-3 flex items-center justify-center gap-1 text-xs text-smas-aqua opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span>{t('common.learnMore')}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Partner Organizations with logos */}
+        <div>
+          <h3 className={`font-montserrat font-semibold text-lg text-smas-charcoal mb-8 text-center transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+            {t('partners.organizations')}
+          </h3>
+          <div className={`grid grid-cols-2 md:grid-cols-5 gap-4 transition-all duration-1000 delay-800 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            {organizations.map((org) => (
+              <Link key={org.name} href={org.href} className="group">
+                <div className="bg-white rounded-2xl p-5 text-center border border-smas-sand-beige/50 card-hover hover:border-smas-deep-blue/30 transition-all duration-300 h-full flex flex-col items-center justify-center gap-3">
+                  <div className="relative w-full h-14">
+                    <Image
+                      src={org.src}
+                      alt={org.name}
+                      fill
+                      className="object-contain group-hover:scale-105 transition-transform duration-300"
+                      sizes="160px"
+                    />
+                  </div>
+                  <span className="text-xs text-smas-charcoal/50 line-clamp-2 leading-tight text-center">
+                    {locale === 'fr' ? org.fullNameFr : org.fullNameEn}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

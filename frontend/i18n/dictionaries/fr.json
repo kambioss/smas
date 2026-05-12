@@ -1,0 +1,209 @@
+{
+  "about": {
+    "area": "",
+    "countries": "",
+    "description1": "",
+    "description2": "",
+    "exploreComponents": "",
+    "features": {
+      "regionalCooperation": {
+        "description": "",
+        "title": ""
+      },
+      "waterSecurity": {
+        "description": "",
+        "title": ""
+      }
+    },
+    "groundwaterDescription": "",
+    "groundwaterManagement": "",
+    "label": "",
+    "title": "",
+    "titleEnd": "",
+    "titleHighlight": "",
+    "years": ""
+  },
+  "admin": {
+    "addContent": "",
+    "back": "",
+    "cancel": "",
+    "confirmDelete": "",
+    "contents": "",
+    "dashboard": "",
+    "editContent": "",
+    "save": "",
+    "settings": "",
+    "title": ""
+  },
+  "common": {
+    "learnMore": "",
+    "search": ""
+  },
+  "components": {
+    "label": "",
+    "learnMore": "",
+    "subtitle": "",
+    "title": "",
+    "titleHighlight": ""
+  },
+  "data": {
+    "downloadReport": "",
+    "label": "",
+    "subtitle": "",
+    "title": "",
+    "titleHighlight": "",
+    "viewMap": ""
+  },
+  "events": {
+    "past": "",
+    "upcoming": ""
+  },
+  "footer": {
+    "contact": "",
+    "copyright": "",
+    "description": "",
+    "privacy": "",
+    "quickLinks": "",
+    "terms": ""
+  },
+  "hero": {
+    "accessData": "",
+    "badge": "",
+    "learnMore": "",
+    "partners": "",
+    "scroll": "",
+    "subtitle": "",
+    "title": "",
+    "titleHighlight": ""
+  },
+  "map": {
+    "about": "",
+    "layers": "",
+    "noLayers": "",
+    "noPoints": "",
+    "points": "",
+    "showLayers": "",
+    "subtitle": "",
+    "title": ""
+  },
+  "nav": {
+    "about": {
+      "history": "",
+      "team": ""
+    },
+    "contact": "",
+    "data": {
+      "maps": "",
+      "reports": "",
+      "statistics": ""
+    }
+  },
+  "news": {
+    "label": "",
+    "readMore": "",
+    "title": "",
+    "titleHighlight": "",
+    "viewAll": ""
+  },
+  "pages": {
+    "component1": {
+      "activities": {
+        "title": ""
+      },
+      "features": {
+        "title": ""
+      },
+      "introduction": {
+        "content": "",
+        "title": ""
+      },
+      "objectives": {
+        "title": ""
+      }
+    },
+    "component2": {
+      "activities": {
+        "title": ""
+      },
+      "features": {
+        "title": ""
+      },
+      "introduction": {
+        "content": "",
+        "title": ""
+      },
+      "objectives": {
+        "title": ""
+      }
+    },
+    "component3": {
+      "activities": {
+        "title": ""
+      },
+      "features": {
+        "title": ""
+      },
+      "introduction": {
+        "content": "",
+        "title": ""
+      },
+      "objectives": {
+        "title": ""
+      }
+    },
+    "component4": {
+      "activities": {
+        "title": ""
+      },
+      "features": {
+        "title": ""
+      },
+      "introduction": {
+        "content": "",
+        "title": ""
+      },
+      "objectives": {
+        "title": ""
+      }
+    }
+  },
+  "partners": {
+    "countries": "",
+    "label": "",
+    "organizations": "",
+    "subtitle": "",
+    "title": "",
+    "titleHighlight": ""
+  },
+  "publications": {
+    "download": ""
+  },
+  "water": {
+    "countries": {
+      "gambia": {
+        "name": ""
+      },
+      "guineaBissau": {
+        "name": ""
+      },
+      "mauritania": {
+        "name": ""
+      },
+      "senegal": {
+        "name": ""
+      }
+    },
+    "statistics": {
+      "title": ""
+    }
+  },
+  "work": {
+    "tenders": {
+      "closed": "",
+      "deadline": "",
+      "description": "",
+      "open": "",
+      "title": ""
+    }
+  }
+}
