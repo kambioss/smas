@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useI18n, locales, Locale } from "@/i18n/context";
+import { useI18n, locales } from "@/i18n/context";
 import { localeNames } from "@/i18n/config";
 
 const navItems = [
@@ -58,7 +58,6 @@ const navItems = [
   { labelKey: "nav.map", href: "/map", children: [] },
 ];
 
-// Partner logos — always full color, link to external sites
 const partnerLogos = [
   { name: "OSS",  src: "/partners/oss_2.png",  url: "https://www.oss-online.org" },
   { name: "OMVS", src: "/partners/omvs_1.png", url: "https://www.omvs.org" },
@@ -84,7 +83,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Top Contact Bar ─────────────────────────────────── */}
+      {/* ── Top Contact Bar ─────────────────────────────── */}
       <div className={`fixed top-0 left-0 right-0 z-50 overflow-hidden transition-all duration-300 bg-smas-deep-blue/95 backdrop-blur-md ${isScrolled ? "opacity-0 h-0 pointer-events-none" : "opacity-100 h-10"}`}>
         <div className="container mx-auto px-6 h-full flex items-center justify-between text-white text-xs">
           <div className="flex items-center gap-6">
@@ -114,35 +113,38 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ── Main Header ─────────────────────────────────────── */}
+      {/* ── Main Header ─────────────────────────────────── */}
       <header className={`fixed left-0 right-0 z-50 transition-all duration-500 ${isTransparent ? "bg-transparent py-3 top-10" : "bg-white/98 backdrop-blur-md shadow-sm py-2 top-0"}`}>
         <div className="section-padding">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
 
-            {/* Partner Logos — always full color
-                On transparent bg → white pill so logos remain visible
-                On white bg → no background needed                       */}
-            <div className="flex items-center gap-2 shrink-0">
-              {partnerLogos.map((logo) => (
+            {/* Partner Logos
+                - xl+  : tous les 5 logos visibles, taille normale
+                - md→xl: 3 logos seulement, plus petits
+                - <md  : cachés (présents dans le menu burger)          */}
+            <div className="hidden md:flex items-center gap-1.5 shrink-0">
+              {partnerLogos.map((logo, i) => (
                 <a
                   key={logo.name}
                   href={logo.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={logo.name}
-                  className="group flex items-center justify-center"
+                  /* Cacher les 2 derniers logos entre md et xl */
+                  className={`group flex items-center justify-center ${i >= 3 ? "hidden xl:flex" : ""}`}
                 >
-                  <div className={`relative h-10 w-[76px] transition-all duration-200 flex items-center justify-center rounded-lg px-1 ${
-                    isTransparent
+                  <div className={`relative transition-all duration-200 flex items-center justify-center rounded-lg px-1
+                    h-9 w-[62px] xl:h-10 xl:w-[72px]
+                    ${isTransparent
                       ? "bg-white/95 shadow-md group-hover:shadow-lg group-hover:bg-white group-hover:scale-105"
                       : "bg-transparent group-hover:bg-gray-50 group-hover:scale-105"
-                  }`}>
+                    }`}>
                     <Image
                       src={logo.src}
                       alt={logo.name}
                       fill
                       className="object-contain p-1"
-                      sizes="76px"
+                      sizes="72px"
                     />
                   </div>
                 </a>
@@ -150,10 +152,10 @@ export default function Navbar() {
             </div>
 
             {/* Divider */}
-            <div className={`hidden lg:block w-px h-7 shrink-0 mx-1 transition-colors duration-300 ${isTransparent ? "bg-white/30" : "bg-gray-200"}`} />
+            <div className={`hidden xl:block w-px h-7 shrink-0 mx-1 transition-colors duration-300 ${isTransparent ? "bg-white/30" : "bg-gray-200"}`} />
 
-            {/* Desktop nav — justified to the right */}
-            <nav className="hidden lg:flex items-center gap-0 flex-1 justify-end">
+            {/* Desktop nav — visible à partir de xl */}
+            <nav className="hidden xl:flex items-center gap-0 flex-1 justify-end">
               {navItems.map((item) =>
                 item.children.length > 0 ? (
                   <DropdownMenu key={item.labelKey}>
@@ -186,8 +188,12 @@ export default function Navbar() {
               )}
             </nav>
 
+            {/* Spacer pour pousser les actions à droite quand la nav est cachée */}
+            <div className="xl:hidden flex-1" />
+
             {/* Right Actions */}
-            <div className="flex items-center gap-2 ml-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Langue */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${isTransparent ? "text-white/95 hover:bg-white/10" : "text-smas-charcoal hover:bg-smas-sand-beige/50"}`}>
@@ -205,38 +211,54 @@ export default function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <Link href="/contact" className="hidden sm:block">
+              {/* Contact button — visible xl+ */}
+              <Link href="/contact" className="hidden xl:block">
                 <Button size="sm" className={`text-xs px-4 transition-all duration-200 ${isTransparent ? "bg-white/15 text-white border border-white/30 hover:bg-white/25" : "bg-smas-deep-blue text-white hover:bg-smas-deep-blue/90"}`}>
                   {t("nav.contact")}
                 </Button>
               </Link>
 
-              <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className={`lg:hidden p-2 rounded-lg transition-all duration-200 ${isTransparent ? "text-white hover:bg-white/10" : "text-smas-charcoal hover:bg-smas-sand-beige/50"}`}>
+              {/* Burger — visible en dessous de xl */}
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className={`xl:hidden p-2 rounded-lg transition-all duration-200 ${isTransparent ? "text-white hover:bg-white/10" : "text-smas-charcoal hover:bg-smas-sand-beige/50"}`}
+              >
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
 
-          {/* Mobile Menu */}
+          {/* ── Mobile / Tablet Menu ────────────────────────── */}
           {isMobileMenuOpen && (
-            <div className="lg:hidden absolute top-full left-0 right-0 bg-white shadow-xl rounded-b-2xl overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-100 bg-gray-50 overflow-x-auto">
+            <div className="xl:hidden absolute top-full left-0 right-0 bg-white shadow-xl rounded-b-2xl overflow-hidden">
+              {/* Logos dans le menu burger */}
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 bg-gray-50 overflow-x-auto">
                 {partnerLogos.map((logo) => (
-                  <a key={logo.name} href={logo.url} target="_blank" rel="noopener noreferrer" className="relative h-7 w-14 shrink-0">
-                    <Image src={logo.src} alt={logo.name} fill className="object-contain" sizes="56px" />
+                  <a key={logo.name} href={logo.url} target="_blank" rel="noopener noreferrer" className="relative h-8 w-16 shrink-0">
+                    <Image src={logo.src} alt={logo.name} fill className="object-contain" sizes="64px" />
                   </a>
                 ))}
               </div>
+
               <nav className="py-3 px-3 space-y-0.5 max-h-[75vh] overflow-y-auto">
                 {navItems.map((item) => (
                   <div key={item.labelKey}>
-                    <Link href={item.href} onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2.5 text-sm font-semibold text-smas-charcoal hover:bg-smas-sand-beige/40 rounded-xl transition-colors">
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block px-4 py-2.5 text-sm font-semibold text-smas-charcoal hover:bg-smas-sand-beige/40 rounded-xl transition-colors"
+                    >
                       {t(item.labelKey)}
                     </Link>
                     {item.children.length > 0 && (
                       <div className="pl-4 space-y-0.5 mb-1">
                         {item.children.map((child) => (
-                          <Link key={child.labelKey} href={child.href} onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-sm text-smas-charcoal/65 hover:bg-smas-sand-beige/40 hover:text-smas-deep-blue rounded-xl transition-colors">
+                          <Link
+                            key={child.labelKey}
+                            href={child.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="block px-4 py-2 text-sm text-smas-charcoal/65 hover:bg-smas-sand-beige/40 hover:text-smas-deep-blue rounded-xl transition-colors"
+                          >
                             {t(child.labelKey)}
                           </Link>
                         ))}
@@ -245,7 +267,11 @@ export default function Navbar() {
                   </div>
                 ))}
                 <div className="pt-2 border-t border-gray-100 mt-2">
-                  <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2.5 text-sm font-semibold text-smas-deep-blue hover:bg-smas-sand-beige/40 rounded-xl transition-colors">
+                  <Link
+                    href="/contact"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block px-4 py-2.5 text-sm font-semibold text-smas-deep-blue hover:bg-smas-sand-beige/40 rounded-xl transition-colors"
+                  >
                     {t("nav.contact")}
                   </Link>
                 </div>

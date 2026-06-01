@@ -131,7 +131,7 @@ export default function Hero() {
 
               {/* Title */}
               <h1
-                className="font-montserrat font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6 animate-fade-in-up"
+                className="font-montserrat font-bold text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl text-white leading-tight mb-6 animate-fade-in-up"
                 style={{ animationDelay: "0.4s" }}
               >
                 {t("hero.title")}{" "}
@@ -140,7 +140,7 @@ export default function Hero() {
 
               {/* Subtitle */}
               <p
-                className="text-white/80 text-base md:text-lg lg:text-xl max-w-2xl mb-8 leading-relaxed animate-fade-in-up"
+                className="text-white/80 text-sm md:text-base lg:text-lg max-w-2xl mb-8 leading-relaxed animate-fade-in-up"
                 style={{ animationDelay: "0.6s" }}
               >
                 {t("hero.subtitle")}
@@ -153,7 +153,7 @@ export default function Hero() {
               >
                 <Button
                   onClick={scrollToAbout}
-                  className="btn-primary flex items-center justify-center gap-2 text-base px-8 py-6"
+                  className="btn-primary flex items-center justify-center gap-2 text-sm px-6 py-4"
                   size="lg"
                 >
                   {t("hero.learnMore")}
@@ -162,7 +162,7 @@ export default function Hero() {
                 <Link href="/map" className="w-full sm:w-auto">
                   <Button
                     variant="outline"
-                    className="btn-secondary text-base px-8 py-6 w-full sm:w-auto"
+                    className="btn-secondary text-sm px-6 py-4 w-full sm:w-auto"
                     size="lg"
                   >
                     {t("hero.accessData")}
@@ -217,7 +217,7 @@ export default function Hero() {
                     <span className="text-white/70 text-xs font-medium">{locale === "fr" ? "Personnes desservies" : "People Served"}</span>
                   </div>
                   <div className="bg-white/10 rounded-2xl p-5 text-center">
-                    <span className="block font-montserrat font-bold text-3xl text-smas-aqua mb-1">5+</span>
+                    <span className="block font-montserrat font-bold text-3xl text-smas-aqua mb-1">3</span>
                     <span className="text-white/70 text-xs font-medium">{t("about.years")}</span>
                   </div>
                 </div>

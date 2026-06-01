@@ -104,7 +104,7 @@ export default function About() {
               </div>
               <div>
                 <span className="block font-montserrat font-bold text-2xl md:text-3xl text-smas-deep-blue">
-                  5+
+                  3
                 </span>
                 <span className="text-sm text-smas-charcoal/60">{t('about.years')}</span>
               </div>
