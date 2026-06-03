@@ -10,6 +10,15 @@ async function proxy(req: NextRequest, id: string, method: string) {
   const res = await fetch(url, { method, headers, body });
   return new NextResponse(await res.text(), { status: res.status, headers: { 'Content-Type': 'application/json' } });
 }
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) { return proxy(req, params.id, 'GET'); }
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) { return proxy(req, params.id, 'PUT'); }
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) { return proxy(req, params.id, 'DELETE'); }
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return proxy(req, id, 'GET');
+}
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return proxy(req, id, 'PUT');
+}
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return proxy(req, id, 'DELETE');
+}

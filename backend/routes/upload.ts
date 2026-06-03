@@ -109,7 +109,7 @@ router.delete('/:subdir/:filename', authenticate, requireEditor, (req: Request, 
   if (filename.includes('..') || filename.includes('/')) {
     return res.status(400).json({ message: 'Invalid filename.' });
   }
-  const filePath = path.join(process.env.UPLOAD_DIR || path.join(process.cwd(), 'uploads'), subdir, filename);
+  const filePath = path.join((process.env.UPLOAD_DIR || path.join(process.cwd(), 'uploads')) as string, subdir as string, filename as string);
   if (!fs.existsSync(filePath)) {
     return res.status(404).json({ message: 'File not found.' });
   }

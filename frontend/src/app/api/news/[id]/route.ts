@@ -18,12 +18,15 @@ async function proxy(request: NextRequest, id: string, method: string) {
   });
 }
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
-  return proxy(request, params.id, 'GET');
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return proxy(request, id, 'GET');
 }
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
-  return proxy(request, params.id, 'PUT');
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return proxy(request, id, 'PUT');
 }
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
-  return proxy(request, params.id, 'DELETE');
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return proxy(request, id, 'DELETE');
 }

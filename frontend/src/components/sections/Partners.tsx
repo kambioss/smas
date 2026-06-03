@@ -281,8 +281,8 @@ export default function Partners() {
                 rel="noopener noreferrer"
                 className="group"
               >
-                <div className="bg-white rounded-2xl p-5 text-center border border-smas-sand-beige/50 card-hover hover:border-smas-deep-blue/30 transition-all duration-300 h-full flex flex-col items-center justify-center gap-3">
-                  <div className="relative w-full h-14">
+                <div className="bg-white rounded-2xl p-4 text-center border border-smas-sand-beige/50 card-hover hover:border-smas-deep-blue/30 transition-all duration-300 h-full flex flex-col items-center justify-between gap-2">
+                  <div className="relative w-full h-14 flex-shrink-0">
                     <Image
                       src={partner.src}
                       alt={partner.name}
@@ -306,10 +306,10 @@ export default function Partners() {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs text-smas-charcoal/50 line-clamp-2 leading-tight text-center">
+                  <span className="text-xs text-smas-charcoal/50 leading-snug text-center w-full">
                     {locale === "fr" ? partner.fullNameFr : partner.fullNameEn}
                   </span>
-                  <div className="flex items-center justify-center gap-1 text-xs text-smas-aqua opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex items-center justify-center gap-1 text-xs text-smas-aqua opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
                     <ExternalLink className="w-3 h-3" />
                   </div>
                 </div>
